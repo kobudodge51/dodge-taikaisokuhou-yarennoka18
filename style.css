@@ -941,3 +941,21 @@ header.top::after{background:linear-gradient(90deg,#111,#fff 50%,#E5202E)!import
 .drw3{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
 .drw3 h3{display:flex;align-items:center;gap:8px;font-size:15px;margin:2px 0}
 .drw3 h3 .ds{font-size:11px;color:var(--muted);font-weight:700}
+.dc4 .dfix{background:var(--solid);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0 10px}
+.dc4 .dfix summary{cursor:pointer;font-weight:800;display:flex;align-items:center;gap:8px}
+.dc4 .fixb{background:#22A06B;color:#fff;border-radius:999px;font-size:11px;padding:1px 8px}
+.dc4 .dfl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.dc4 .dfl li{display:grid;grid-template-columns:28px minmax(0,1fr) 20px minmax(0,1fr);align-items:center;gap:4px;font-size:12px}
+.dc4 .dfl li b{color:#E5202E;font-family:"Oswald",sans-serif}
+.dc4 .dfl li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dc4 .dfl li span.w{font-weight:800;color:#E5202E}
+.dc4 .dfl li i{font-style:normal;color:var(--muted);text-align:center;font-size:10px}
+.dstep{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+.dstep h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;margin:0 0 2px}
+.dstep h3 .ds{font-size:11px;color:var(--muted);font-weight:700}
+.dm{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);align-items:center;gap:6px;background:var(--solid);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0}
+.dm-h{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:12px}
+.dm-h b{background:#E5202E;color:#fff;border-radius:6px;padding:0 7px;font-family:"Oswald",sans-serif;font-size:13px}
+.dm-h span{color:var(--muted);font-weight:700}.dm-h em{font-style:normal;font-size:11px;color:#22A06B;font-weight:800}
+.dm i{font-style:normal;text-align:center;font-weight:800;color:var(--muted);font-size:11px}
+.dsel{width:100%;font-size:13.5px;font-weight:700;padding:9px 6px;border-radius:10px;border:2px dashed var(--line);background:var(--surface2);color:var(--ink)}
+.dsel.on{border:2px solid #E5202E}

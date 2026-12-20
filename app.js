@@ -364,20 +364,20 @@ function cellVal(m,s){var d=drafts[m.key];if(d&&d[s]!==undefined)return d[s];var
 function rowState(m){var d=drafts[m.key],v=sc(m.key);if(d){var ks=['a','b','fa','fb'],ch=ks.some(function(s){return d[s]!==undefined&&d[s]!==(v&&v[s]!=null?String(v[s]):'')});if(ch)return 'dirty'}return v?'saved':'empty'}
 var drawDraft={};
 function drawCard(C){
-  function blk(pre,title,note,rows,slotLbl,nSlots){
-    var used={},slotOf={};Object.keys(state.draw).forEach(function(k){var m=new RegExp('^'+pre+'(\\d+)$').exec(k);if(m){used[m[1]]=state.draw[k];slotOf[state.draw[k]]=m[1]}});
-    var cnt=Object.keys(used).length;
-    function opt(n){var dk=pre+'|'+n,cur=(dk in drawDraft)?drawDraft[dk]:(slotOf[n]||'');var h='<option value="">未選択</option>';for(var i=1;i<=nSlots;i++){var u=used[i]&&used[i]!==n;h+='<option value="'+i+'"'+(String(cur)===String(i)?' selected':'')+'>枠'+i+'（'+slotLbl(i)+'）'+(u?' ← '+esc(used[i]):'')+'</option>'}return h}
-    return '<div class="drw3"><h3>'+title+'<span class="ds">'+cnt+' / '+nSlots+'</span></h3><p class="note">'+note+'</p>'+(rows.length?'<div class="drw2">'+rows.map(function(r){var dk=pre+'|'+r.n,cur=(dk in drawDraft)?drawDraft[dk]:(slotOf[r.n]||'');return '<label class="drw2-i'+(cur?' on':'')+'"><span class="rk">'+esc(r.tag)+'</span><span class="nm">'+esc(r.n)+'</span><select data-pre="'+pre+'" data-team="'+esc(r.n)+'">'+opt(r.n)+'</select></label>'}).join('')+'</div>':'<p class="note"><b>まだ勝ち上がりチームが決まっていません。</b></p>')+'</div>'}
-  var r1=[];LK.D.forEach(function(k){C.lg[k].forEach(function(r){r1.push({n:r.n,tag:r.lg+r.rank+'位',rank:r.rank,r:r})})});
-  r1.sort(function(a,b){return (a.rank-b.rank)||((b.r.pts-a.r.pts)||(b.r.inn-a.r.inn)||(a.r.opp-b.r.opp))});
-  var w8=['A1','A2','A3','A4','B1','B2','B3','B4'].filter(function(i){return C.T[i].win}).map(function(i){return {n:C.T[i].win,tag:i+'勝'}});
-  var w4=['A5','A6','B5','B6'].filter(function(i){return C.T[i].win}).map(function(i){return {n:C.T[i].win,tag:i+'勝'}});
-  return '<details class="card drawcard" open><summary><h2>決勝トーナメントの組み合わせ</h2></summary>'+
-   blk('T','① 1回戦（16チーム）','予選の順位の高いチームから順に枠1〜16を選びます。',r1,function(i){return i<=8?'A'+Math.ceil(i/2):'B'+Math.ceil((i-8)/2)},16)+
-   blk('Q','② ベスト8 組み直し（準々決勝）','1回戦を勝ち上がったチームだけが並びます。組み直した枠を選んでください。',w8,function(i){return ['A5','A5','A6','A6','B5','B5','B6','B6'][i-1]},8)+
-   blk('S','③ ベスト4 組み直し（準決勝）','準々決勝を勝ち上がったチームだけが並びます。準決勝の勝者2チームが決勝（A8）です。',w4,function(i){return ['A7','A7','B7','B7'][i-1]},4)+
-   '<p class="note">途中まででも保存でき、あとから何度でも変えられます。</p><div class="drw2-b"><button type="button" class="btn primary" data-savedraw>組み合わせを保存</button></div></details>'}
+  function cur(k){return (k in drawDraft)?drawDraft[k]:(state.draw[k]||'')}
+  function sel(k,teams,pre){var c=cur(k),usedBy={};Object.keys(state.draw).concat(Object.keys(drawDraft)).forEach(function(x){if(x.charAt(0)===pre&&x!==k){var v=cur(x);if(v)usedBy[v]=x}});
+    return '<select class="dsel'+(c?' on':'')+'" data-key="'+k+'"><option value="">チームを選ぶ</option>'+teams.map(function(n){return '<option value="'+esc(n)+'"'+(c===n?' selected':'')+'>'+esc(n)+(usedBy[n]?'（選択済み）':'')+'</option>'}).join('')+'</select>'}
+  function mrow(id,ka,kb,teams,pre){var t=C.T[id],v=t.v;return '<div class="dm"><div class="dm-h"><b>'+id+'</b><span>'+(Z.TTIME[TD[id].row]||'')+'</span>'+(v?'<em>試合済み</em>':'')+'</div>'+sel(ka,teams,pre)+'<i>vs</i>'+sel(kb,teams,pre)+'</div>'}
+  var fix=['A1','A2','A3','A4','B1','B2','B3','B4'].map(function(id){var t=C.T[id];return '<li><b>'+id+'</b><span class="'+(t.win===t.a?'w':'')+'">'+esc(t.a||'未定')+'</span><i>vs</i><span class="'+(t.win===t.b?'w':'')+'">'+esc(t.b||'未定')+'</span></li>'}).join('');
+  var w8=['A1','A2','A3','A4','B1','B2','B3','B4'].map(function(i){return C.T[i].win}).filter(Boolean);
+  var w4=['A5','A6','B5','B6'].map(function(i){return C.T[i].win}).filter(Boolean);
+  return '<div class="card drawcard dc4"><h2>決勝トーナメントの組み合わせ</h2>'+
+   '<details class="dfix"><summary>① 1回戦（16チーム）<span class="fixb">確定</span></summary><ul class="dfl">'+fix+'</ul></details>'+
+   '<div class="dstep"><h3>② ベスト8（準々決勝）の組み合わせ<span class="ds">勝ち上がり '+w8.length+' / 8</span></h3><p class="note">1回戦に勝ったチームだけが選べます。抽選で決まった対戦どおりに、試合ごとに2チームを選んでください。</p>'+
+    (w8.length?mrow('A5','Q1','Q2',w8,'Q')+mrow('A6','Q3','Q4',w8,'Q')+mrow('B5','Q5','Q6',w8,'Q')+mrow('B6','Q7','Q8',w8,'Q'):'<p class="note"><b>1回戦の結果が入ると選べるようになります。</b></p>')+'</div>'+
+   '<div class="dstep"><h3>③ ベスト4（準決勝）の組み合わせ<span class="ds">勝ち上がり '+w4.length+' / 4</span></h3><p class="note">準々決勝に勝ったチームだけが選べます。勝った2チームが決勝（A8）です。</p>'+
+    (w4.length?mrow('A7','S1','S2',w4,'S')+mrow('B7','S3','S4',w4,'S'):'<p class="note"><b>準々決勝の結果が入ると選べるようになります。</b></p>')+'</div>'+
+   '<div class="drw2-b"><button type="button" class="btn primary" data-savedraw>組み合わせを保存</button></div><p class="note">途中まででも保存でき、あとから何度でも変えられます。</p></div>'}
 function wideEntry(){return !MOBILE&&window.innerWidth>=1100}
 function numIn(m,k,s,ok,lbl,cls){return '<input class="num'+(cls||'')+'" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" id="in-'+k+'-'+s+'" data-k="'+k+'" data-s="'+s+'" value="'+cellVal(m,s)+'"'+(ok?'':' disabled')+' aria-label="'+esc(lbl)+'">'}
 function entryCard(m){var ok=!!(m.a&&m.b)&&!m.off,st=rowState(m),k=m.key,tie=m.kind==='tour'&&ok&&cellVal(m,'a')!==''&&cellVal(m,'a')===cellVal(m,'b');
@@ -522,12 +522,13 @@ document.addEventListener('click',function(e){
     once(rpc(P+'_save_ig',{p_ig:nl}).then(function(r){if(r.error)throw r.error;state.ig=nl;render();toast('投稿を追加しました')}).catch(werr));return}
   t=e.target.closest('[data-igdel]');if(t){var ix=+t.getAttribute('data-igdel'),nl2=(state.ig||[]).filter(function(_,i){return i!==ix});if(!window.confirm('この投稿を掲載から外しますか？'))return;
     once(rpc(P+'_save_ig',{p_ig:nl2}).then(function(r){if(r.error)throw r.error;state.ig=nl2;render();toast('掲載から外しました')}).catch(werr));return}
-  if(e.target.closest('[data-savedraw]')){var dr={},bad='';[].forEach.call(document.querySelectorAll('select[data-team]'),function(x){var v=x.value;if(!v)return;var pre=x.getAttribute('data-pre')||'T',t=pre+v;if(dr[t])bad=({T:'1回戦',Q:'ベスト8',S:'ベスト4'}[pre])+'の枠'+v;dr[t]=x.getAttribute('data-team')});
-    if(bad){toast(bad+' に2チーム入っています。確認してください');return}
+  if(e.target.closest('[data-savedraw]')){var dr={},bad='';Object.keys(state.draw).forEach(function(k){if(k.charAt(0)==='T')dr[k]=state.draw[k]});var seen={};
+    [].forEach.call(document.querySelectorAll('select[data-key]'),function(x){var v=x.value,k=x.getAttribute('data-key');if(!v)return;var sk=k.charAt(0)+'|'+v;if(seen[sk])bad=v;seen[sk]=1;dr[k]=v});
+    if(bad){toast(bad+' が2か所に入っています。確認してください');return}
     once(rpc(P+'_save_draw',{p_draw:dr}).then(function(r){if(r.error)throw r.error;state.draw=dr;drawDraft={};render();toast('組み合わせを保存しました')}).catch(werr));return}
 });
 document.addEventListener('change',function(e){
-  var dsel=e.target.closest&&e.target.closest('select[data-team]');if(dsel){drawDraft[dsel.getAttribute('data-pre')+'|'+dsel.getAttribute('data-team')]=dsel.value;return}
+  var dsel=e.target.closest&&e.target.closest('select[data-key]');if(dsel){drawDraft[dsel.getAttribute('data-key')]=dsel.value;dsel.classList.toggle('on',!!dsel.value);return}
   if(e.target.id==='pick'){pick=e.target.value;ls(P+'-team',pick);if(pick){ldiv=tdiv=teamDiv(pick)}render();return}
   if(e.target.getAttribute&&e.target.getAttribute('data-draw')){var g=e.target.closest('.drw'),vals={};[].forEach.call(g.querySelectorAll('select'),function(s){if(s.value)vals[s.value]=(vals[s.value]||0)+1});[].forEach.call(g.querySelectorAll('select'),function(s){s.parentNode.classList.toggle('dup',!!s.value&&vals[s.value]>1)})}
 });
