@@ -138,7 +138,7 @@ function nextKeys(all){var n={};COURTS.forEach(function(c){for(var i=0;i<all.len
 
 /* ---------- トップ ---------- */
 function hero(){
-  return '<section class="hero yr">'+sparks()+'<div class="hero-in"><p class="ed">第十八回</p><p class="yr-sub">避球祭り！！</p><h1 class="yr-t">やれんのか<span>ぁ</span></h1><p class="kod">KING OF DODGE</p><p class="when">2026年12月20日（日）<i>藤井寺市立市民総合体育館</i></p>'+countChip()+
+  return '<section class="hero yr">'+sparks()+'<div class="hero-in"><img class="yr-badge" src="img/logo.webp" alt="King of Dodge 藤井寺避球倶楽部大和魂" width="640" height="640"><p class="ed">第十八回</p><p class="yr-sub">避球祭り！！</p><h1 class="yr-t">やれんのか<span>ぁ</span></h1><p class="kod">KING OF DODGE</p><p class="when">2026年12月20日（日）<i>藤井寺市立市民総合体育館</i></p>'+countChip()+
    '<button type="button" class="btn share" data-share>'+ICON.share+'このページをシェア</button></div></section>';
 }
 function champCard(C,d){var F=C.FIN[d];
@@ -449,7 +449,7 @@ function render(){
   var y=window.scrollY,ae=document.activeElement,aid=ae&&ae.id&&/^in-/.test(ae.id)?ae.id:null;
   document.body.classList.toggle('wide',tab==='sched'||tab==='entry');
   document.getElementById('app').innerHTML=
-   '<header class="top"><div class="wrap"><button type="button" class="hlg yr-logo" data-tab="top" aria-label="速報（トップ）へ戻る"><span>魂</span></button><div class="tt"><b>避球祭り！やれんのかぁ<span class="xs">第十八回 12.20 藤井寺</span></b><span><i class="live'+(online?' on':'')+'"></i>'+(online?'LIVE':'速報')+(lastSync?'<em class="sync">'+lastSync+'更新</em>':'')+(VIS?'<b class="vis">👀 '+Number(VIS.total).toLocaleString('ja-JP')+'</b>':'')+'</span></div>'+
+   '<header class="top"><div class="wrap"><button type="button" class="hlg yr-logo" data-tab="top" aria-label="速報（トップ）へ戻る"><img src="img/logo.webp" alt="" width="640" height="640"></button><div class="tt"><b>避球祭り！やれんのかぁ<span class="xs">第十八回 12.20 藤井寺</span></b><span><i class="live'+(online?' on':'')+'"></i>'+(online?'LIVE':'速報')+(lastSync?'<em class="sync">'+lastSync+'更新</em>':'')+(VIS?'<b class="vis">👀 '+Number(VIS.total).toLocaleString('ja-JP')+'</b>':'')+'</span></div>'+
    '<a class="hbtn hig" href="https://www.instagram.com/yamatama_mama/" target="_blank" rel="noopener" aria-label="インスタライブ（@yamatama_mama）">'+MI.sns+'</a><button type="button" class="hbtn" data-share aria-label="このページをシェア">'+ICON.share+'</button>'+
    '<div class="themesw" role="group" aria-label="表示モード"><button type="button" data-th="light" aria-label="ライトモード" aria-pressed="'+(th!=='dark')+'">'+ICON.sun+'</button><button type="button" data-th="dark" aria-label="ダークモード" aria-pressed="'+(th==='dark')+'">'+ICON.moon+'</button></div></div></header>'+
    (isAdmin()?'<div class="adminbar"><div class="wrap"><span>管理者としてログイン中'+(state.hide?'（一般の方への結果表示：停止中）':'')+'</span><button type="button" id="logout">ログアウト</button></div></div>':'')+

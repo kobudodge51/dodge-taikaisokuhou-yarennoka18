@@ -832,3 +832,7 @@ button.hlg:active{transform:scale(.94)}
 .hero.yr .yr-sub{font-size:clamp(20px,6.4vw,36px)!important}
 .hero.yr h1.yr-t{font-size:clamp(44px,14.5vw,96px)!important}
 .hero.yr h1.yr-t span{font-size:.66em}
+.hlg.yr-logo{background:#fff;padding:2px;overflow:hidden}
+.hlg.yr-logo img{width:100%;height:100%;object-fit:contain;filter:none}
+.hero.yr .yr-badge{width:clamp(74px,22vw,110px);height:auto;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #111,0 0 0 8px #fff,0 8px 20px rgba(0,0,0,.35);margin-bottom:6px}
+#intro .i-txt img{width:min(60vw,260px);height:auto;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #E5202E,0 18px 40px rgba(0,0,0,.55)}
