@@ -400,7 +400,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 /* 5 SPOT：2本のスポットライトが交差し、光の中から現れる */
 .p-spot .sp{position:absolute;bottom:-10%;width:40vmax;height:130vmax;margin-left:-20vmax;transform-origin:50% 100%;opacity:0;mix-blend-mode:screen;filter:blur(6px)}
 .p-spot .s1{left:15%;background:linear-gradient(0deg,rgba(229,32,46,.0),rgba(229,32,46,.55) 70%,transparent);clip-path:polygon(45% 100%,55% 100%,100% 0,0 0)}
-.p-spot .s2{left:85%;background:linear-gradient(0deg,rgba(61,123,255,0),rgba(61,123,255,.55) 70%,transparent);clip-path:polygon(45% 100%,55% 100%,100% 0,0 0)}
+.p-spot .s2{left:85%;background:linear-gradient(0deg,rgba(255,255,255,0),rgba(255,255,255,.4) 70%,transparent);clip-path:polygon(45% 100%,55% 100%,100% 0,0 0)}
 #intro.p-spot.go .s1{animation:sp1 1.6s .1s ease-in-out forwards}
 #intro.p-spot.go .s2{animation:sp2 1.6s .1s ease-in-out forwards}
 @keyframes sp1{0%{opacity:0;transform:rotate(-35deg)}30%{opacity:1}100%{opacity:.85;transform:rotate(22deg)}}
@@ -856,3 +856,26 @@ body{background:radial-gradient(70% 45% at 85% 5%,rgba(229,32,46,.38),transparen
 :root[data-theme="light"] body{background:radial-gradient(70% 45% at 85% 5%,rgba(229,32,46,.22),transparent 70%),radial-gradient(70% 50% at 10% 90%,rgba(40,40,46,.12),transparent 70%),#FFFFFF!important}
 #veil{background:linear-gradient(180deg,rgba(5,5,5,.10),rgba(5,5,5,.35))!important}
 :root[data-theme="light"] #veil{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.35))!important}
+/* ===== 表紙・ヒーロー：黒×赤の光（ストライプ廃止） ===== */
+.hero.yr{background:
+   radial-gradient(120% 70% at 50% 0%,rgba(255,60,70,.95) 0%,rgba(200,16,30,.9) 30%,rgba(110,8,16,.95) 62%,#120304 100%)!important;
+  border:1px solid rgba(255,255,255,.18)!important}
+.hero.yr::before{inset:0!important;animation:none!important;opacity:1!important;background:
+   radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.6px) 0 0/9px 9px!important;
+  -webkit-mask:linear-gradient(180deg,#000 0%,transparent 55%);mask:linear-gradient(180deg,#000 0%,transparent 55%)}
+.hero.yr::after{content:"";position:absolute!important;inset:auto 0 0 0!important;left:0!important;top:auto!important;width:auto!important;height:4px!important;aspect-ratio:auto!important;transform:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;animation:none!important;background:linear-gradient(90deg,transparent,#fff 30%,#E5202E 50%,#fff 70%,transparent)!important;opacity:.9!important}
+.hero.yr .yr-ttl img{filter:drop-shadow(3px 3px 0 #111) drop-shadow(0 0 1px #111) drop-shadow(0 10px 18px rgba(0,0,0,.5))!important}
+.hero.yr .when{color:#fff!important;text-shadow:2px 2px 0 #111!important}
+.hero.yr .when b{color:#fff!important}
+.hero.yr .when i{background:#fff;color:#111}
+.hero.yr .yr-badge{box-shadow:0 0 0 3px #111,0 10px 24px rgba(0,0,0,.45)!important}
+.hero.yr .btn.share{border:0!important}
+#intro .i-bg{background:radial-gradient(90% 60% at 50% 38%,#E5202E 0%,#9A0C17 38%,#3A0408 70%,#050505 100%)!important}
+#intro .i-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.6px) 0 0/10px 10px;-webkit-mask:radial-gradient(60% 45% at 50% 38%,#000,transparent);mask:radial-gradient(60% 45% at 50% 38%,#000,transparent)}
+#intro .i-ttl img{filter:drop-shadow(3px 3px 0 #111) drop-shadow(0 0 1px #111)!important}
+#intro .i-ttl span{background:#fff;color:#111}
+/* ヘッダー・下のメニュー：黒×赤 */
+header.top{background:linear-gradient(100deg,rgba(10,10,12,.94),rgba(60,8,14,.92) 60%,rgba(229,32,46,.92))!important}
+header.top::after{background:linear-gradient(90deg,#111,#fff 50%,#E5202E)!important}
+.bottomnav{background:rgba(10,10,12,.9)!important}
+:root[data-theme="light"] .bottomnav{background:rgba(255,255,255,.92)!important}

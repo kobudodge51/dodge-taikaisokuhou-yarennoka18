@@ -138,7 +138,7 @@ function nextKeys(all){var n={};COURTS.forEach(function(c){for(var i=0;i<all.len
 
 /* ---------- トップ ---------- */
 function hero(){
-  return '<section class="hero yr">'+sparks()+'<div class="hero-in"><img class="yr-badge" src="img/logo.webp" alt="King of Dodge 藤井寺避球倶楽部大和魂" width="640" height="640"><p class="ed">第十八回</p><h1 class="yr-ttl"><img class="t-sub" src="img/t-sub.webp" alt="第十八回避球祭り" width="1400" height="336"><img class="t-main" src="img/t-main.webp" alt="やれんのかぁ" width="1600" height="490"></h1><p class="kod">KING OF DODGE</p><p class="when">2026年12月20日（日）<i>藤井寺市立市民総合体育館</i></p>'+countChip()+
+  return '<section class="hero yr">'+sparks()+'<div class="hero-in"><img class="yr-badge" src="img/logo.webp" alt="King of Dodge 藤井寺避球倶楽部大和魂" width="640" height="640"><p class="ed">第十八回</p><h1 class="yr-ttl"><img class="t-sub" src="img/t-sub-w.webp" alt="第十八回避球祭り" width="1400" height="336"><img class="t-main" src="img/t-main-w.webp" alt="やれんのかぁ" width="1600" height="490"></h1><p class="kod">KING OF DODGE</p><p class="when">2026年12月20日（日）<i>藤井寺市立市民総合体育館</i></p>'+countChip()+
    '<button type="button" class="btn share" data-share>'+ICON.share+'このページをシェア</button></div></section>';
 }
 function champCard(C,d){var F=C.FIN[d];
