@@ -934,3 +934,7 @@ header.top::after{background:linear-gradient(90deg,#111,#fff 50%,#E5202E)!import
 .drw2-i select{font-size:13px;padding:5px 4px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink)}
 .drw2-b{display:flex;gap:8px;flex-wrap:wrap}
 .drw2-i{grid-template-columns:40px minmax(0,1fr) 104px}.drw2-i .nm{font-size:12px}
+/* ロゴ後ろの影をなくす */
+#intro .i-logo img,#intro .i-txt img{filter:none!important;box-shadow:none!important}
+.hero.yr .yr-badge{box-shadow:none!important;filter:none!important}
+.hlg.yr-logo{box-shadow:none!important}
