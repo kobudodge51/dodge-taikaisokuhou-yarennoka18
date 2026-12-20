@@ -836,3 +836,9 @@ button.hlg:active{transform:scale(.94)}
 .hlg.yr-logo img{width:100%;height:100%;object-fit:contain;filter:none}
 .hero.yr .yr-badge{width:clamp(74px,22vw,110px);height:auto;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #111,0 0 0 8px #fff,0 8px 20px rgba(0,0,0,.35);margin-bottom:6px}
 #intro .i-txt img{width:min(60vw,260px);height:auto;border-radius:50%;background:#fff;box-shadow:0 0 0 6px #E5202E,0 18px 40px rgba(0,0,0,.55)}
+.hero.yr h1.yr-ttl{margin:0;display:grid;justify-items:center;gap:2px;width:100%}
+.hero.yr .yr-ttl img{display:block;height:auto;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.hero.yr .yr-ttl .t-sub{width:min(80%,440px)}
+.hero.yr .yr-ttl .t-main{width:min(100%,600px);margin-top:-2px}
+#intro .i-ttl img{display:block;margin:0 auto;height:auto;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)}
+#intro .i-ttl .i-sub{width:min(70vw,380px)}#intro .i-ttl .i-main{width:min(88vw,520px)}
