@@ -97,11 +97,11 @@ function teamStatus(C,n){var dv=teamDiv(n),F=C.FIN[dv];
 function MS(n,cls){return '<img class="msc '+(cls||'')+'" src="'+((window.__MS&&window.__MS[n])||'img/m/'+n+'.webp')+'" alt="" width="256" height="256" loading="lazy" aria-hidden="true">'}
 function SAY(n,txt,cls){return '<div class="say '+(cls||'')+'"><span class="av"><img src="'+((window.__MS&&window.__MS[n])||'img/m/'+n+'.webp')+'" alt="" width="256" height="256" aria-hidden="true"></span><p class="bub">'+txt+'</p></div>'}
 function cheer(C){var pre=C.total.D-C.played.D,td=Z.TOUR.filter(function(d){return C.T[d.id].win}).length,F=C.FIN.D;
-  if(F.win)return SAY(24,'金賞は <b>'+esc(F.win)+'</b>！<br>おめでとう！！');
-  if(C.played.D===0)return SAY(23,'まもなく試合開始！<br>今日も<b>やれんのかぁ！</b>');
-  if(pre>0)return SAY(pre<=4?5:4,'予選リーグは残り <b>'+pre+'</b> 試合！'+(pre<=4?'<br>順位争いがアツい！':''));
-  if(td===0)return SAY(16,'予選終了！<br>いよいよ<b>決勝トーナメント</b>！');
-  var left=Z.TOUR.length-td;return SAY(left<=3?5:3,'決勝トーナメント 残り <b>'+left+'</b> 試合！')}
+  if(F.win)return SAY(24,'金賞は <b>'+esc(F.win)+'</b>や！<br>ほんまにおめでとうさん！！');
+  if(C.played.D===0)return SAY(23,'もうすぐ始まるでぇ！<br>今日も<b>やれんのかぁ！</b>');
+  if(pre>0)return SAY(pre<=4?5:4,'予選リーグ、残り <b>'+pre+'</b> 試合やで！'+(pre<=4?'<br>順位争い、めっちゃアツいやん！':''));
+  if(td===0)return SAY(16,'予選おわったで！<br>こっからが<b>決勝トーナメント</b>や！');
+  var left=Z.TOUR.length-td;return SAY(left<=3?5:3,'決勝トーナメント、残り <b>'+left+'</b> 試合や！<br>気張りやぁ！')}
 /* ---------- 部品 ---------- */
 var ICON={
   sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
@@ -195,9 +195,9 @@ function viewSched(C){
   for(var n=1;n<=NROW;n++){
     var row=all.filter(function(m){return m.row===n});if(!row.length)continue;
     if(n===1)h+='<div class="sc-sep ms"><span>9:00〜9:20 開会式</span>予選リーグ</div>';
-    if(n===19)h+='<div class="sc-sep ms"><span>昼休憩</span>予選リーグの結果発表 → 決勝トーナメント</div>'+SAY(22,'お昼ごはんタイム！<br>午後もやれんのかぁ！','sep');
-    if(n===23)h+='<div class="sc-sep ms"><span>14:45〜15:00</span>休憩（15分）</div>'+SAY(21,'水分補給、忘れずに！','sep');if(n===25)h+='<div class="sc-sep ms"><span>15:50〜16:05</span>休憩（15分）→ 準決勝</div>';
-    if(n===26)h+='<div class="sc-sep ms"><span>16:30</span>決勝</div>'+SAY(5,'泣いても笑っても<b>ラスト1試合！</b>','sep');
+    if(n===19)h+='<div class="sc-sep ms"><span>昼休憩</span>予選リーグの結果発表 → 決勝トーナメント</div>'+SAY(22,'ほな、お昼にしよか！<br>しっかり食べときや〜','sep');
+    if(n===23)h+='<div class="sc-sep ms"><span>14:45〜15:00</span>休憩（15分）</div>'+SAY(21,'水分とらなアカンで〜！','sep');if(n===25)h+='<div class="sc-sep ms"><span>15:50〜16:05</span>休憩（15分）→ 準決勝</div>';
+    if(n===26)h+='<div class="sc-sep ms"><span>16:30</span>決勝</div>'+SAY(5,'泣いても笑っても<b>これがラストや！</b><br>悔いのないようにな！','sep');
     var tt=n<=NPRE?Z.SLOTS[n-1][0]:Z.TTIME[n],ball=n<=NPRE?Z.BALL[n-1]:Z.TBALL[n];
     var by={};row.forEach(function(m){by[m.court]=m});
     var show=!pick||row.some(function(m){return m.a===pick||m.b===pick});
@@ -273,7 +273,7 @@ function viewTour(C){
   var d='D',F=C.FIN[d];
   var h='<div class="vh"><h2>決勝トーナメント</h2><p class="note">16チームによるトーナメント。組み合わせ（枠1〜16）は予選リーグの結果発表のあとに決まります。Aブロック（A1〜A7）とBブロック（B1〜B7）の勝者が決勝（A8）で対戦します。準決勝で負けた2チームが銅賞です。表の数字は内野人数。</p>'+
    '<div class="legend"><span><i style="background:var(--path-win)"></i>勝ち上がり</span><span><span class="vp">V</span> Vポイントで決着</span></div></div>';
-  h+=(Object.keys(state.draw).length?(F.win?'':SAY(16,'頂点に立つのはどこだ！？')):SAY(17,'組み合わせは<b>予選リーグの結果発表</b>のあとに決まるよ！'));
+  h+=(Object.keys(state.draw).length?(F.win?'':SAY(16,'てっぺん取るのはどこや！？')):SAY(17,'組み合わせは<b>予選の結果発表</b>のあとで決まるさかい、ちょっと待っとってや！'));
   h+=champCard(C,d);
   h+='<div class="card"><h3>トーナメント表</h3>'+bracket(C,d)+'</div>';
   var tm=tourMatches(C).filter(function(m){return m.div===d});
@@ -357,7 +357,7 @@ function allMatches(C){var out=PM.slice();tourMatches(C).forEach(function(m){if(
   var s1=sc(m.key+'s1'),s2=sc(m.key+'s2'),need3=!!(s1&&s2&&winA(s1)!==null&&winA(s2)!==null&&winA(s1)!==winA(s2));
   [1,2,3].forEach(function(i){var x={};for(var q in m)x[q]=m[q];x.key=m.key+'s'+i;x.set=i;x.rr=m.r+' 第'+i+'セット';x.off=i===3&&!need3&&!sc(x.key);out.push(x)})});
   return out.sort(function(a,b){return a.row-b.row||(a.court<b.court?-1:1)||((a.set||0)-(b.set||0))})}
-function viewLogin(){return '<div class="card"><h2>管理者ログイン</h2>'+SAY(9,'ここは<b>本部の人だけ</b>のページ。<br>シーッ…')+'<p class="note">本部で結果を入力する方だけが使います。</p><form id="login" class="lform"><div class="field"><label for="lid">ID</label><input id="lid" type="text" autocomplete="username" required></div><div class="field"><label for="lpw">パスワード</label><input id="lpw" type="password" autocomplete="current-password" required></div><button class="btn primary" type="submit">ログイン</button></form></div>'}
+function viewLogin(){return '<div class="card"><h2>管理者ログイン</h2>'+SAY(9,'ここは<b>本部の人だけ</b>やで。<br>シーッ…内緒にしといてな')+'<p class="note">本部で結果を入力する方だけが使います。</p><form id="login" class="lform"><div class="field"><label for="lid">ID</label><input id="lid" type="text" autocomplete="username" required></div><div class="field"><label for="lpw">パスワード</label><input id="lpw" type="password" autocomplete="current-password" required></div><button class="btn primary" type="submit">ログイン</button></form></div>'}
 var MOBILE=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches),drafts={};
 var MAXN=19;
 function cellVal(m,s){var d=drafts[m.key];if(d&&d[s]!==undefined)return d[s];var v=sc(m.key);return v&&v[s]!=null?String(v[s]):''}
@@ -381,7 +381,7 @@ function entryLine(m){var ok=!!(m.a&&m.b)&&!m.off,st=rowState(m),k=m.key,tie=m.k
    '<span class="n">'+(ok?esc(m.b):'<em>'+esc(m.off?'':(m.pb||'未確定'))+'</em>')+'</span>'+
    (m.kind==='tour'?'<span class="vin e5v'+(tie?' on':'')+'">'+numIn(m,k,'fa',tie,'Vポイント後の左',' vnum')+numIn(m,k,'fb',tie,'Vポイント後の右',' vnum')+'<i class="vl" hidden></i></span>':'<span class="na">引分可</span>')+
    '<span class="op"><button type="button" class="sv" data-save="'+k+'" tabindex="-1"'+(ok?'':' disabled')+'>'+(st==='saved'?'済':'保存')+'</button>'+(sc(k)?'<button type="button" class="del" data-del="'+k+'" tabindex="-1">消</button>':'')+'</span></div>'}
-function viewHidden(){return hero()+'<div class="card hidden-c">'+SAY(2,'ただいま集計中…<br>ちょっと待っててな！')+'<h2>ただいま結果を集計しております</h2><p>正確な結果をお届けするため、試合結果の表示を一時的に止めています。<br>まもなく再開しますので、しばらくお待ちください。</p><p class="note">大会概要は、下の「MENU」からご覧いただけます。</p></div>'}
+function viewHidden(){return hero()+'<div class="card hidden-c">'+SAY(2,'いま集計しとるとこや…<br>ちょっと待っとってな！')+'<h2>ただいま結果を集計しております</h2><p>正確な結果をお届けするため、試合結果の表示を一時的に止めています。<br>まもなく再開しますので、しばらくお待ちください。</p><p class="note">大会概要は、下の「MENU」からご覧いただけます。</p></div>'}
 function hideCard(){return '<div class="card hidecard'+(state.hide?' on':'')+'"><div class="hd-row"><div><h2>一般の方への結果表示</h2><p class="note">'+(state.hide?'<b>現在：止めています。</b>一般の方には「ただいま結果を集計しております」の画面が出ています。管理者には今までどおりすべて表示されます。':'<b>現在：表示中。</b>結果に間違いがあったときなどは「表示を止める」を押すと、一般の方には「集計しております」の画面だけが出ます。')+'</p></div><button type="button" class="btn '+(state.hide?'primary':'')+'" data-hide="'+(state.hide?'0':'1')+'">'+(state.hide?'表示を再開する':'表示を止める')+'</button></div></div>'}
 function viewEntry(C){
   var ms=allMatches(C),need=ms.filter(function(m){return !m.off}),n=need.filter(function(m){return sc(m.key)}).length;
