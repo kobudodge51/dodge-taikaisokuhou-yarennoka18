@@ -938,3 +938,6 @@ header.top::after{background:linear-gradient(90deg,#111,#fff 50%,#E5202E)!import
 #intro .i-logo img,#intro .i-txt img{filter:none!important;box-shadow:none!important}
 .hero.yr .yr-badge{box-shadow:none!important;filter:none!important}
 .hlg.yr-logo{box-shadow:none!important}
+.drw3{border-top:1px dashed var(--line);padding-top:8px;margin-top:8px}
+.drw3 h3{display:flex;align-items:center;gap:8px;font-size:15px;margin:2px 0}
+.drw3 h3 .ds{font-size:11px;color:var(--muted);font-weight:700}

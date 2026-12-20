@@ -66,7 +66,7 @@ function compute(){
   var T={};
   function seedTeam(code){
     var m=/^([A-M])@(\d)$/.exec(code);if(m)return ldone[m[1]]?lg[m[1]][+m[2]-1].n:null;
-    m=/^T(\d+)$/.exec(code);if(m){var k=state.draw[code];return k&&teamDiv(k)?k:null}
+    m=/^[TQS](\d+)$/.exec(code);if(m){var k=state.draw[code];return k&&teamDiv(k)?k:null}
     m=/^WC([12])$/.exec(code);if(m)return wcAll?wcl[+m[1]-1].n:null;
     m=/^W:(\w+)$/.exec(code);if(m){var t=T[m[1]];return t&&t.win||null}
     return null}
@@ -75,14 +75,14 @@ function compute(){
     if(d.sets){o.sv=setV(d.id)}
     T[d.id]=o});
   var FIN={};
-  ['D'].forEach(function(dv){var R=T[Z.ROOT[dv]],sf=[TD[Z.ROOT[dv]].a,TD[Z.ROOT[dv]].b].map(function(c){return T[c.slice(2)]});
-    var qf=[];sf.forEach(function(s){[s.d.a,s.d.b].forEach(function(c){qf.push(T[c.slice(2)])})});
-    FIN[dv]={win:R.win||null,run:R.lose||null,third:sf.map(function(s){return s.lose||null}),best8:qf.map(function(q){return q.lose||null}),done:!!R.win}});
+  ['D'].forEach(function(dv){var R=T[Z.ROOT[dv]];FIN[dv]={win:R.win||null,run:R.lose||null,third:['A7','B7'].map(function(i){return T[i].lose||null}),best8:['A5','A6','B5','B6'].map(function(i){return T[i].lose||null}),done:!!R.win}});
   return {st:st,lg:lg,ldone:ldone,wcl:wcl,wcAll:wcAll,T:T,FIN:FIN,played:played,total:total,h2h:h2h};
 }
 function seedLabel(code,short){
   if(!code)return '';var m=/^([A-M])@(\d)$/.exec(code);if(m)return m[1]+'リーグ'+m[2]+'位';
   m=/^T(\d+)$/.exec(code);if(m){return (short?'枠':'組み合わせ枠 ')+m[1]}
+  m=/^Q(\d+)$/.exec(code);if(m){return 'ベスト8 枠'+m[1]}
+  m=/^S(\d+)$/.exec(code);if(m){return 'ベスト4 枠'+m[1]}
   m=/^WC([12])$/.exec(code);if(m)return 'ワイルドカード'+(m[1]==='1'?'①':'②');
   m=/^W:(\w+)$/.exec(code);if(m)return m[1]+'の勝者';return code}
 function tourMatches(C){return Z.TOUR.map(function(d){var t=C.T[d.id];return {key:'t'+d.id,kind:'tour',id:d.id,row:d.row,court:d.c,time:Z.TTIME[d.row]||'',a:t.a,b:t.b,pa:seedLabel(d.a),pb:seedLabel(d.b),div:d.div,r:d.r,sets:!!d.sets,t:t}})}
@@ -237,8 +237,8 @@ function bracket(C,d){
   function build(code){var m=/^W:(\w+)$/.exec(code);if(m){var x=TD[m[1]];return {id:m[1],k:[build(x.a),build(x.b)]}}return {seed:code}}
   var tree={id:root,k:[build(TD[root].a),build(TD[root].b)]},leaves=[];
   (function walk(n){if(n.seed)leaves.push(n);else n.k.forEach(walk)})(tree);
-  var RORD=['1回戦','準々決勝','準決勝','決勝'];
-  var W=470,boxW=146,champW=86,colW=(W-boxW-champW-26)/4,gap=37,top=12;
+  var RORD=['準決勝','決勝'];
+  var W=470,boxW=146,champW=86,colW=(W-boxW-champW-26)/2,gap=46,top=12;
   leaves.forEach(function(l,i){l.y=top+18+i*gap});
   (function pos(n){if(n.seed){n.x=boxW;return}n.k.forEach(pos);n.y=(n.k[0].y+n.k[1].y)/2;n.x=boxW+(RORD.indexOf(TD[n.id].r)+1)*colW})(tree);
   var h='';
@@ -255,7 +255,7 @@ function bracket(C,d){
   h+=line(tree.x+','+tree.y+' '+(W-champW-2)+','+tree.y,rt.win?'win':null);
   leaves.forEach(function(l){var nm=null;
     var m=/^([A-M])@(\d)$/.exec(l.seed);if(m&&C.ldone[m[1]])nm=C.lg[m[1]][+m[2]-1].n;
-    m=/^T\d+$/.exec(l.seed);if(m){var k=state.draw[l.seed];if(k&&teamDiv(k))nm=k}
+    m=/^[TQS]\d+$/.exec(l.seed);if(m){var k=state.draw[l.seed];if(k&&teamDiv(k))nm=k}
     m=/^WC([12])$/.exec(l.seed);if(m&&C.wcAll)nm=C.wcl[+m[1]-1].n;
     var me=pick&&nm===pick;
     h+='<rect class="box'+(nm?' on':'')+(rt.win&&rt.win===nm?' won':'')+(me?' me':'')+'" x="2" y="'+(l.y-15)+'" width="'+(boxW-4)+'" height="30" rx="7"/>'+
@@ -271,11 +271,11 @@ function bracket(C,d){
 }
 function viewTour(C){
   var d='D',F=C.FIN[d];
-  var h='<div class="vh"><h2>決勝トーナメント</h2><p class="note">16チームによるトーナメント。組み合わせ（枠1〜16）は予選リーグの結果発表のあとに決まります。Aブロック（A1〜A7）とBブロック（B1〜B7）の勝者が決勝（A8）で対戦します。試合はすべて3セットマッチ（2セット先取）。準決勝で負けた2チームが銅賞です。表の数字は取ったセット数。</p>'+
+  var h='<div class="vh"><h2>決勝トーナメント</h2><p class="note">16チームによるトーナメント。1回戦の組み合わせは予選の順位順に枠を選び、<b>ベスト8・ベスト4でそれぞれ組み直し</b>ます。準決勝（A7・B7）の勝者が決勝（A8）で対戦します。試合はすべて3セットマッチ（2セット先取）。準決勝で負けた2チームが銅賞です。表の数字は取ったセット数。</p>'+
    '<div class="legend"><span><i style="background:var(--path-win)"></i>勝ち上がり</span><span><span class="vp">V</span> Vポイントで決着</span></div></div>';
   h+=(Object.keys(state.draw).length?(F.win?'':SAY(16,'てっぺん取るのはどこや！？')):SAY(17,'組み合わせは<b>予選の結果発表</b>のあとで決まるさかい、ちょっと待っとってや！'));
   h+=champCard(C,d);
-  h+='<div class="card"><h3>トーナメント表</h3>'+bracket(C,d)+'</div>';
+  h+='<div class="card"><h3>準決勝・決勝</h3><p class="note">ベスト8・ベスト4で組み合わせを組み直すため、表は準決勝からです。1回戦・準々決勝の結果は下の一覧でご覧ください。</p>'+bracket(C,d)+'</div>';
   var tm=tourMatches(C).filter(function(m){return m.div===d});
   ['1回戦','準々決勝','準決勝','決勝'].forEach(function(r){var list=tm.filter(function(m){return m.r===r});if(!list.length)return;
     h+='<p class="round">'+r+'<small>'+list[0].time+'〜</small></p><div class="mlist">'+list.map(function(m){return matchCard(m,{court:true,time:true})}).join('')+'</div>'});
@@ -362,18 +362,22 @@ var MOBILE=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches),drafts=
 var MAXN=19;
 function cellVal(m,s){var d=drafts[m.key];if(d&&d[s]!==undefined)return d[s];var v=sc(m.key);return v&&v[s]!=null?String(v[s]):''}
 function rowState(m){var d=drafts[m.key],v=sc(m.key);if(d){var ks=['a','b','fa','fb'],ch=ks.some(function(s){return d[s]!==undefined&&d[s]!==(v&&v[s]!=null?String(v[s]):'')});if(ch)return 'dirty'}return v?'saved':'empty'}
+var drawDraft={};
 function drawCard(C){
-  var slotOf={};Z.TSLOT.D.forEach(function(t){var n=state.draw[t];if(n)slotOf[n]=(slotOf[n]?slotOf[n]+',':'')+t.slice(1)});
-  var cnt={};Object.keys(state.draw).forEach(function(t){cnt[t]=1});
-  var rows=[];LK.D.forEach(function(k){C.lg[k].forEach(function(r){rows.push(r)})});
-  rows.sort(function(a,b){return (a.rank-b.rank)||((b.pts-a.pts)||(b.inn-a.inn)||(a.opp-b.opp))||(a.lg<b.lg?-1:1)});
-  var used={};Object.keys(state.draw).forEach(function(t){used[t.slice(1)]=state.draw[t]});
-  var n=Object.keys(state.draw).length;
-  function opt(r){var cur=slotOf[r.n]||'';var h='<option value="">未選択</option>';for(var i=1;i<=16;i++){var u=used[i]&&used[i]!==r.n;h+='<option value="'+i+'"'+(String(cur)===String(i)?' selected':'')+'>枠'+i+(i<=8?'（A'+Math.ceil(i/2)+'）':'（B'+Math.ceil((i-8)/2)+'）')+(u?' ← '+esc(used[i]):'')+'</option>'}return h}
-  return '<details class="card drawcard" open><summary><h2>決勝トーナメントの組み合わせ</h2><span class="ds">'+(n?'入力済み '+n+' / 16':'未入力')+'</span></summary>'+
-   '<p class="note">予選の順位の高いチームから順に枠（1〜16）を選んでいきます。選んだ枠をそのまま入れて「組み合わせを保存」を押してください。途中まででも保存でき、あとから何度でも変えられます。枠1・2＝A1の対戦、枠3・4＝A2 … 枠9〜16＝Bブロック。</p>'+
-   '<div class="drw2">'+rows.map(function(r){var cur=slotOf[r.n]||'';return '<label class="drw2-i'+(cur?' on':'')+'"><span class="rk">'+r.lg+r.rank+'位</span><span class="nm">'+esc(r.n)+'</span><select data-team="'+esc(r.n)+'">'+opt(r)+'</select></label>'}).join('')+'</div>'+
-   '<div class="drw2-b"><button type="button" class="btn primary" data-savedraw>組み合わせを保存</button><button type="button" class="btn" data-cleardraw>すべて未選択に戻す</button></div></details>'}
+  function blk(pre,title,note,rows,slotLbl,nSlots){
+    var used={},slotOf={};Object.keys(state.draw).forEach(function(k){var m=new RegExp('^'+pre+'(\\d+)$').exec(k);if(m){used[m[1]]=state.draw[k];slotOf[state.draw[k]]=m[1]}});
+    var cnt=Object.keys(used).length;
+    function opt(n){var dk=pre+'|'+n,cur=(dk in drawDraft)?drawDraft[dk]:(slotOf[n]||'');var h='<option value="">未選択</option>';for(var i=1;i<=nSlots;i++){var u=used[i]&&used[i]!==n;h+='<option value="'+i+'"'+(String(cur)===String(i)?' selected':'')+'>枠'+i+'（'+slotLbl(i)+'）'+(u?' ← '+esc(used[i]):'')+'</option>'}return h}
+    return '<div class="drw3"><h3>'+title+'<span class="ds">'+cnt+' / '+nSlots+'</span></h3><p class="note">'+note+'</p>'+(rows.length?'<div class="drw2">'+rows.map(function(r){var dk=pre+'|'+r.n,cur=(dk in drawDraft)?drawDraft[dk]:(slotOf[r.n]||'');return '<label class="drw2-i'+(cur?' on':'')+'"><span class="rk">'+esc(r.tag)+'</span><span class="nm">'+esc(r.n)+'</span><select data-pre="'+pre+'" data-team="'+esc(r.n)+'">'+opt(r.n)+'</select></label>'}).join('')+'</div>':'<p class="note"><b>まだ勝ち上がりチームが決まっていません。</b></p>')+'</div>'}
+  var r1=[];LK.D.forEach(function(k){C.lg[k].forEach(function(r){r1.push({n:r.n,tag:r.lg+r.rank+'位',rank:r.rank,r:r})})});
+  r1.sort(function(a,b){return (a.rank-b.rank)||((b.r.pts-a.r.pts)||(b.r.inn-a.r.inn)||(a.r.opp-b.r.opp))});
+  var w8=['A1','A2','A3','A4','B1','B2','B3','B4'].filter(function(i){return C.T[i].win}).map(function(i){return {n:C.T[i].win,tag:i+'勝'}});
+  var w4=['A5','A6','B5','B6'].filter(function(i){return C.T[i].win}).map(function(i){return {n:C.T[i].win,tag:i+'勝'}});
+  return '<details class="card drawcard" open><summary><h2>決勝トーナメントの組み合わせ</h2></summary>'+
+   blk('T','① 1回戦（16チーム）','予選の順位の高いチームから順に枠1〜16を選びます。',r1,function(i){return i<=8?'A'+Math.ceil(i/2):'B'+Math.ceil((i-8)/2)},16)+
+   blk('Q','② ベスト8 組み直し（準々決勝）','1回戦を勝ち上がったチームだけが並びます。組み直した枠を選んでください。',w8,function(i){return ['A5','A5','A6','A6','B5','B5','B6','B6'][i-1]},8)+
+   blk('S','③ ベスト4 組み直し（準決勝）','準々決勝を勝ち上がったチームだけが並びます。準決勝の勝者2チームが決勝（A8）です。',w4,function(i){return ['A7','A7','B7','B7'][i-1]},4)+
+   '<p class="note">途中まででも保存でき、あとから何度でも変えられます。</p><div class="drw2-b"><button type="button" class="btn primary" data-savedraw>組み合わせを保存</button></div></details>'}
 function wideEntry(){return !MOBILE&&window.innerWidth>=1100}
 function numIn(m,k,s,ok,lbl,cls){return '<input class="num'+(cls||'')+'" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" id="in-'+k+'-'+s+'" data-k="'+k+'" data-s="'+s+'" value="'+cellVal(m,s)+'"'+(ok?'':' disabled')+' aria-label="'+esc(lbl)+'">'}
 function entryCard(m){var ok=!!(m.a&&m.b)&&!m.off,st=rowState(m),k=m.key,tie=m.kind==='tour'&&ok&&cellVal(m,'a')!==''&&cellVal(m,'a')===cellVal(m,'b');
@@ -487,7 +491,7 @@ function loadAll(){if(!sb)return Promise.resolve(false);
     if(r[0].error)throw r[0].error;var s={};(r[0].data||[]).forEach(function(x){s[x.key]=parseW({a:x.a,b:x.b,w:x.w})});state.scores=s;
     var d=r[1]&&!r[1].error&&r[1].data||{};state.adj=d.adj||{};state.hide=!!d.hide;state.ig=d.ig||[];var dr=d.draw||{};
     if(loaded&&!Object.keys(state.draw).length&&Object.keys(dr).length&&!isAdmin())toast('🎉 決勝トーナメントの組み合わせが決まりました！');
-    state.draw=dr;loaded=true;loadError='';stamp();if(tab!=='login'&&!(tab==='entry'&&Object.keys(drafts).length))render();return true;
+    state.draw=dr;loaded=true;loadError='';stamp();if(tab!=='login'&&!(tab==='entry'&&(Object.keys(drafts).length||Object.keys(drawDraft).length||(document.activeElement&&document.activeElement.tagName==='SELECT'))))render();return true;
   }).catch(function(e){console.error(e);loadError=loaded?'':'結果の読み込みに失敗しました。電波の良い場所で右上の更新ボタンを押してください。';render();return false})}
 var tmr=null;function later(){clearTimeout(tmr);tmr=setTimeout(loadAll,400)}
 function subscribe(){try{sb.channel(P+'-live').on('postgres_changes',{event:'*',schema:'public',table:P+'_results'},later).subscribe(function(s){online=s==='SUBSCRIBED';render()})}catch(e){}}
@@ -518,12 +522,12 @@ document.addEventListener('click',function(e){
     once(rpc(P+'_save_ig',{p_ig:nl}).then(function(r){if(r.error)throw r.error;state.ig=nl;render();toast('投稿を追加しました')}).catch(werr));return}
   t=e.target.closest('[data-igdel]');if(t){var ix=+t.getAttribute('data-igdel'),nl2=(state.ig||[]).filter(function(_,i){return i!==ix});if(!window.confirm('この投稿を掲載から外しますか？'))return;
     once(rpc(P+'_save_ig',{p_ig:nl2}).then(function(r){if(r.error)throw r.error;state.ig=nl2;render();toast('掲載から外しました')}).catch(werr));return}
-  if(e.target.closest('[data-cleardraw]')){[].forEach.call(document.querySelectorAll('select[data-team]'),function(x){x.value=''});toast('未選択に戻しました（保存すると反映されます）');return}
-  if(e.target.closest('[data-savedraw]')){var dr={},bad='';[].forEach.call(document.querySelectorAll('select[data-team]'),function(x){var v=x.value;if(!v)return;var t='T'+v;if(dr[t])bad='枠'+v;dr[t]=x.getAttribute('data-team')});
+  if(e.target.closest('[data-savedraw]')){var dr={},bad='';[].forEach.call(document.querySelectorAll('select[data-team]'),function(x){var v=x.value;if(!v)return;var pre=x.getAttribute('data-pre')||'T',t=pre+v;if(dr[t])bad=({T:'1回戦',Q:'ベスト8',S:'ベスト4'}[pre])+'の枠'+v;dr[t]=x.getAttribute('data-team')});
     if(bad){toast(bad+' に2チーム入っています。確認してください');return}
-    once(rpc(P+'_save_draw',{p_draw:dr}).then(function(r){if(r.error)throw r.error;state.draw=dr;render();toast('組み合わせを保存しました')}).catch(werr));return}
+    once(rpc(P+'_save_draw',{p_draw:dr}).then(function(r){if(r.error)throw r.error;state.draw=dr;drawDraft={};render();toast('組み合わせを保存しました')}).catch(werr));return}
 });
 document.addEventListener('change',function(e){
+  var dsel=e.target.closest&&e.target.closest('select[data-team]');if(dsel){drawDraft[dsel.getAttribute('data-pre')+'|'+dsel.getAttribute('data-team')]=dsel.value;return}
   if(e.target.id==='pick'){pick=e.target.value;ls(P+'-team',pick);if(pick){ldiv=tdiv=teamDiv(pick)}render();return}
   if(e.target.getAttribute&&e.target.getAttribute('data-draw')){var g=e.target.closest('.drw'),vals={};[].forEach.call(g.querySelectorAll('select'),function(s){if(s.value)vals[s.value]=(vals[s.value]||0)+1});[].forEach.call(g.querySelectorAll('select'),function(s){s.parentNode.classList.toggle('dup',!!s.value&&vals[s.value]>1)})}
 });
