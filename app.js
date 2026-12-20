@@ -189,7 +189,7 @@ function cell(m,nx){
 }
 function viewSched(C){
   var tm=tourMatches(C),all=PM.concat(tm).sort(function(a,b){return a.row-b.row||(a.court<b.court?-1:1)}),nx=nextKeys(all);
-  var h='<div class="vh"><h2>試合進行（2コート）</h2><p class="note">A・Bの2コートで同時に進行します。Aコートは左が本部席側、Bコートは左が出入口側のチームです。数字は試合終了時の内野人数です。当日の進行状況により時刻が変わることがあります。</p>'+
+  var h='<div class="vh"><h2>試合進行（2コート）</h2><p class="note">A・Bの2コートで同時に進行します。Aコートは左が本部席側、Bコートは左が出入口側のチームです。数字は試合終了時の内野人数です（決勝トーナメントは3セットマッチ）。当日の進行状況により時刻が変わることがあります。</p>'+
    '<select id="pick" class="sel" aria-label="チームを選んで光らせる">'+teamOpts('チームを選んで試合を光らせる')+'</select></div>';
   h+='<div class="sc-grid"><div class="sc-corner">時刻</div>'+COURTS.map(function(c){return '<div class="sc-court" style="--cc:'+CC[c]+'">'+c+'コート</div>'}).join('');
   for(var n=1;n<=NROW;n++){
@@ -271,7 +271,7 @@ function bracket(C,d){
 }
 function viewTour(C){
   var d='D',F=C.FIN[d];
-  var h='<div class="vh"><h2>決勝トーナメント</h2><p class="note">16チームによるトーナメント。組み合わせ（枠1〜16）は予選リーグの結果発表のあとに決まります。Aブロック（A1〜A7）とBブロック（B1〜B7）の勝者が決勝（A8）で対戦します。準決勝で負けた2チームが銅賞です。表の数字は内野人数。</p>'+
+  var h='<div class="vh"><h2>決勝トーナメント</h2><p class="note">16チームによるトーナメント。組み合わせ（枠1〜16）は予選リーグの結果発表のあとに決まります。Aブロック（A1〜A7）とBブロック（B1〜B7）の勝者が決勝（A8）で対戦します。試合はすべて3セットマッチ（2セット先取）。準決勝で負けた2チームが銅賞です。表の数字は取ったセット数。</p>'+
    '<div class="legend"><span><i style="background:var(--path-win)"></i>勝ち上がり</span><span><span class="vp">V</span> Vポイントで決着</span></div></div>';
   h+=(Object.keys(state.draw).length?(F.win?'':SAY(16,'てっぺん取るのはどこや！？')):SAY(17,'組み合わせは<b>予選の結果発表</b>のあとで決まるさかい、ちょっと待っとってや！'));
   h+=champCard(C,d);
@@ -393,7 +393,7 @@ function hideCard(){return '<div class="card hidecard'+(state.hide?' on':'')+'">
 function viewEntry(C){
   var ms=allMatches(C),need=ms.filter(function(m){return !m.off}),n=need.filter(function(m){return sc(m.key)}).length;
   var list=need.filter(function(m){return (!ecourt||m.court===ecourt)&&(efil==='pre'?m.kind==='pre':efil==='tour'?m.kind==='tour':efil==='todo'?!sc(m.key):true)});
-  var h='<div class="card"><h2>結果の入力</h2><div class="progress"><b style="width:'+(n/need.length*100).toFixed(1)+'%"></b></div><p class="note">入力済み '+n+' / '+need.length+'。数字は試合終了時の内野人数です。決勝トーナメントで同点のときは、Vポイント後の最終の数字も入れてください。'+(MOBILE?'<b>数字を2つ打つと自動で保存</b>され、次の試合に進みます。':'テンキーで <b>左の数字 → 右の数字 → Enter</b> で保存して次の試合へ進みます（2〜9と0は自動で右の欄へ。10以上は「1」に続けてもう1桁）。↑↓キーで移動できます。')+'</p>'+
+  var h='<div class="card"><h2>結果の入力</h2><div class="progress"><b style="width:'+(n/need.length*100).toFixed(1)+'%"></b></div><p class="note">入力済み '+n+' / '+need.length+'。数字は試合終了時の内野人数です。決勝トーナメントはセットごとに入力します（第3セットは1-1のときだけ）。同点のときは、Vポイント後の最終の数字も入れてください。'+(MOBILE?'<b>数字を2つ打つと自動で保存</b>され、次の試合に進みます。':'テンキーで <b>左の数字 → 右の数字 → Enter</b> で保存して次の試合へ進みます（2〜9と0は自動で右の欄へ。10以上は「1」に続けてもう1桁）。↑↓キーで移動できます。')+'</p>'+
    seg('ec',ecourt,[['','全コート'],['A','Aコート'],['B','Bコート']])+seg('efil',efil,[['all','すべて'],['pre','予選'],['tour','決勝T'],['todo','未入力だけ']])+'</div>';
   if(wideEntry()&&!ecourt){
     var rowsN=[];list.forEach(function(m){if(rowsN.indexOf(m.row)<0)rowsN.push(m.row)});
