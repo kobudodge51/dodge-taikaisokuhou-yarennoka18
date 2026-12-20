@@ -926,3 +926,11 @@ header.top::after{background:linear-gradient(90deg,#111,#fff 50%,#E5202E)!import
 .say.sep{margin:4px 0 10px;grid-column:1/-1}
 .say.sep .av{width:46px;height:46px}
 .say.sep .bub{font-size:12px;padding:6px 10px}
+.drw2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px;margin:8px 0 10px}
+.drw2-i{display:grid;grid-template-columns:44px minmax(0,1fr) 128px;align-items:center;gap:6px;background:var(--solid);border:1px solid var(--line);border-radius:10px;padding:5px 8px}
+.drw2-i.on{border-color:#E5202E;box-shadow:inset 3px 0 0 #E5202E}
+.drw2-i .rk{font:700 12px/1 "Oswald",sans-serif;color:#E5202E}
+.drw2-i .nm{font-weight:800;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drw2-i select{font-size:13px;padding:5px 4px;border-radius:8px;border:1px solid var(--line);background:var(--surface2);color:var(--ink)}
+.drw2-b{display:flex;gap:8px;flex-wrap:wrap}
+.drw2-i{grid-template-columns:40px minmax(0,1fr) 104px}.drw2-i .nm{font-size:12px}
