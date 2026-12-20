@@ -879,3 +879,17 @@ header.top{background:linear-gradient(100deg,rgba(10,10,12,.94),rgba(60,8,14,.92
 header.top::after{background:linear-gradient(90deg,#111,#fff 50%,#E5202E)!important}
 .bottomnav{background:rgba(10,10,12,.9)!important}
 :root[data-theme="light"] .bottomnav{background:rgba(255,255,255,.92)!important}
+/* ヒーロー：背景なし（ページの背景の上に直接） */
+.hero.yr{background:none!important;border:0!important;box-shadow:none!important;padding:8px 4px 10px!important}
+.hero.yr::before,.hero.yr::after{display:none!important}
+.hero.yr .yr-ttl .tb{display:none}
+:root[data-theme="light"] .hero.yr .yr-ttl .tw{display:none}
+:root[data-theme="light"] .hero.yr .yr-ttl .tb{display:block}
+.hero.yr .yr-ttl img.tw{filter:drop-shadow(3px 3px 0 #E5202E) drop-shadow(0 8px 16px rgba(0,0,0,.5))!important}
+.hero.yr .yr-ttl img.tb{filter:drop-shadow(3px 3px 0 #E5202E) drop-shadow(0 6px 12px rgba(0,0,0,.18))!important}
+.hero.yr .when{color:var(--ink)!important;text-shadow:none!important}
+.hero.yr .when b{color:var(--ink)!important}
+.hero.yr .when i{background:var(--ink);color:var(--bg)}
+.hero.yr .btn.share{background:#E5202E!important;color:#fff!important}
+:root[data-theme="light"] .hero.yr .count{background:#111!important}
+.hero.yr .yr-ttl img.tb{filter:drop-shadow(3px 3px 0 #E5202E)!important}
