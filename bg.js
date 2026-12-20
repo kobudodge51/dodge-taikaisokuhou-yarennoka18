@@ -1,9 +1,9 @@
-/* Vanta.js（FOG）の動く背景：サンセットオレンジ × ジャパンブルー。動きを減らす設定の端末では止めて、静かなグラデーションのみ。 */
+/* Vanta.js（FOG）の動く背景：白・黒・赤。動きを減らす設定の端末では止めて、静かなグラデーションのみ。 */
 (function(){
   var fx=null,el=document.getElementById('vbg');
   var COL={
-    dark:{highlightColor:0xE5202E,midtoneColor:0x3A1418,lowlightColor:0x1A0A0C,baseColor:0x0B0506,blurFactor:0.32,speed:0.9,zoom:0.9},
-    light:{highlightColor:0xFF6B6B,midtoneColor:0xE88A90,lowlightColor:0xF2D8DA,baseColor:0xFBF5F5,blurFactor:0.36,speed:0.8,zoom:0.9}
+    dark:{highlightColor:0xE5202E,midtoneColor:0x7A0C14,lowlightColor:0x2B2B30,baseColor:0x050505,blurFactor:0.32,speed:0.9,zoom:0.9},
+    light:{highlightColor:0xE5202E,midtoneColor:0xFF9AA0,lowlightColor:0xD8D8DD,baseColor:0xFFFFFF,blurFactor:0.36,speed:0.8,zoom:0.9}
   };
   function reduced(){return window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches}
   function start(th){

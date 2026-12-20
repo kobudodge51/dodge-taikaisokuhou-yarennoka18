@@ -842,3 +842,17 @@ button.hlg:active{transform:scale(.94)}
 .hero.yr .yr-ttl .t-main{width:min(100%,600px);margin-top:-2px}
 #intro .i-ttl img{display:block;margin:0 auto;height:auto;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff)}
 #intro .i-ttl .i-sub{width:min(70vw,380px)}#intro .i-ttl .i-main{width:min(88vw,520px)}
+/* ロゴの赤枠なし */
+.hlg.yr-logo{box-shadow:0 2px 8px rgba(0,0,0,.35)!important;border:0!important}
+#intro .i-txt img{box-shadow:0 18px 40px rgba(0,0,0,.45)!important}
+/* オープニング（表紙）もポスター風に */
+#intro .i-bg{background:
+  linear-gradient(115deg,transparent 0 14%,#fff 14% 24%,transparent 24% 52%,#fff 52% 60%,transparent 60% 80%,#fff 80% 86%,transparent 86%),
+  linear-gradient(25deg,transparent 0 38%,rgba(255,255,255,.95) 38% 46%,transparent 46%),#E3121F!important}
+#intro .i-ttl span{display:inline-block;margin-top:6px;color:#fff;background:#111;border-radius:999px;padding:3px 12px;font-size:12.5px;opacity:1!important;text-shadow:none}
+#intro .skip{background:#111;color:#fff;border-color:#111}
+/* 背景の色：白・黒・赤 */
+body{background:radial-gradient(70% 45% at 85% 5%,rgba(229,32,46,.38),transparent 70%),radial-gradient(70% 50% at 10% 90%,rgba(122,12,20,.45),transparent 70%),#050505!important}
+:root[data-theme="light"] body{background:radial-gradient(70% 45% at 85% 5%,rgba(229,32,46,.22),transparent 70%),radial-gradient(70% 50% at 10% 90%,rgba(40,40,46,.12),transparent 70%),#FFFFFF!important}
+#veil{background:linear-gradient(180deg,rgba(5,5,5,.10),rgba(5,5,5,.35))!important}
+:root[data-theme="light"] #veil{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.35))!important}
