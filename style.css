@@ -893,3 +893,22 @@ header.top::after{background:linear-gradient(90deg,#111,#fff 50%,#E5202E)!import
 .hero.yr .btn.share{background:#E5202E!important;color:#fff!important}
 :root[data-theme="light"] .hero.yr .count{background:#111!important}
 .hero.yr .yr-ttl img.tb{filter:drop-shadow(3px 3px 0 #E5202E)!important}
+/* ===== マスコット ===== */
+.card,.vh,.champ,.mhead2,footer .wrap{position:relative}
+.msc{position:absolute;height:auto;pointer-events:none;user-select:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));z-index:2}
+.msc.tr{width:68px;top:-22px;right:4px;animation:mbob 3.2s ease-in-out infinite}
+.vh .msc.tr{top:-8px;right:0;width:74px}
+.vh h2,.card>h2,.champ>h3,.lgc>h3{padding-right:70px}
+.msc.champ-m{width:74px;top:-26px;right:2px}
+.msc.hl,.msc.hr{width:clamp(64px,20vw,110px);bottom:4px;z-index:2}
+.msc.hl{left:-4px;transform:rotate(-6deg)}.msc.hr{right:-4px;transform:rotate(6deg)}
+.hero.yr{overflow:visible!important}
+.sc-sep.ms{position:relative;padding-right:60px;min-height:44px}
+.msc.sep{width:54px;right:6px;top:50%;transform:translateY(-50%)}
+.msc.mh{width:64px;right:6px;top:50%;transform:translateY(-50%)}
+.msc.ft{position:static;display:block;width:60px;margin:0 0 4px}
+.hc-ic .msc.hc{position:static;width:120px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+@keyframes mbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.msc{animation:none!important}}
+.vh .msc.tr{width:54px!important;top:-14px!important}
+.vh>h2{min-height:42px}

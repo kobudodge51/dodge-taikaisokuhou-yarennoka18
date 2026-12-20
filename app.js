@@ -93,6 +93,8 @@ function teamStatus(C,n){var dv=teamDiv(n),F=C.FIN[dv];
   if(inT){var alive=true;Z.TOUR.forEach(function(d){var t=C.T[d.id];if(t.lose===n)alive=false});return alive?'決勝トーナメント進出':'決勝トーナメント'}
   if(r&&C.ldone[r.lg])return r.lg+'リーグ'+r.rank+'位';return r?r.lg+'リーグ（予選中）':''}
 
+/* ---------- マスコット ---------- */
+function MS(n,cls){return '<img class="msc '+(cls||'')+'" src="'+((window.__MS&&window.__MS[n])||'img/m/'+n+'.webp')+'" alt="" width="256" height="256" loading="lazy" aria-hidden="true">'}
 /* ---------- 部品 ---------- */
 var ICON={
   sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',
@@ -139,11 +141,11 @@ function nextKeys(all){var n={};COURTS.forEach(function(c){for(var i=0;i<all.len
 /* ---------- トップ ---------- */
 function hero(){
   return '<section class="hero yr">'+sparks()+'<div class="hero-in"><img class="yr-badge" src="img/logo.webp" alt="King of Dodge 藤井寺避球倶楽部大和魂" width="640" height="640"><p class="ed">第十八回</p><h1 class="yr-ttl"><img class="t-sub tw" src="img/t-sub-w.webp" alt="第十八回避球祭り" width="1400" height="336"><img class="t-sub tb" src="img/t-sub.webp" alt="" width="1400" height="336"><img class="t-main tw" src="img/t-main-w.webp" alt="やれんのかぁ" width="1600" height="490"><img class="t-main tb" src="img/t-main.webp" alt="" width="1600" height="490"></h1><p class="kod">KING OF DODGE</p><p class="when">2026年12月20日（日）<i>藤井寺市立市民総合体育館</i></p>'+countChip()+
-   '<button type="button" class="btn share" data-share>'+ICON.share+'このページをシェア</button></div></section>';
+   '<button type="button" class="btn share" data-share>'+ICON.share+'このページをシェア</button></div>'+MS(10,'hl')+MS(15,'hr')+'</section>';
 }
 function champCard(C,d){var F=C.FIN[d];
   var sp='';for(var i=0;i<8;i++)sp+='<i style="left:'+(6+i*12)+'%;top:'+(i%2?16:72)+'%;animation-delay:-'+(i*.37).toFixed(2)+'s"></i>';
-  return '<div class="champ '+d+'"><h3><span class="dv '+d+'">'+DIVN[d]+'</span>'+(F.done?'<span class="fix">確定</span>':'')+'</h3>'+
+  return '<div class="champ '+d+'">'+MS(24,'tr champ-m')+'<h3><span class="dv '+d+'">'+DIVN[d]+'</span>'+(F.done?'<span class="fix">確定</span>':'')+'</h3>'+
    '<div class="win"><div class="tw">'+sp+'</div><div class="wl"><span class="cr">👑</span><small>金賞</small></div><div class="wr">'+(F.win?pfc(F.win):'')+'<b>'+(F.win?esc(F.win):'<span class="ph">決勝のあとに表示</span>')+'</b>'+'</div></div>'+
    '<ol class="places"><li class="p2"><span class="pl"><i class="md">2</i>銀賞</span><span>'+(F.run?pfc(F.run)+'<span class="pn2">'+esc(F.run)+'</span>':'<span class="ph">未確定</span>')+'</span></li>'+
    F.third.map(function(n){return '<li class="p3"><span class="pl"><i class="md">3</i>銅賞</span><span>'+(n?pfc(n)+'<span class="pn2">'+esc(n)+'</span>':'<span class="ph">未確定</span>')+'</span></li>'}).join('')+'</ol>'+
@@ -154,13 +156,13 @@ function liveBoard(C){
   var doneN=C.played.D+C.played.S,totalN=C.total.D+C.total.S;
   var tdone=Z.TOUR.filter(function(d){return C.T[d.id].win}).length;
   if(!list.some(Boolean)&&tdone===Z.TOUR.length)return '';
-  return '<div class="card live-b"><h2>各コート試合結果速報</h2><p class="note">A・Bコートで次に行う試合です。予選 '+doneN+' / '+totalN+' 試合、決勝トーナメント '+tdone+' / '+Z.TOUR.length+' 試合が終了。</p><div class="lb">'+
+  return '<div class="card live-b">'+MS(4,'tr')+'<h2>各コート試合結果速報</h2><p class="note">A・Bコートで次に行う試合です。予選 '+doneN+' / '+totalN+' 試合、決勝トーナメント '+tdone+' / '+Z.TOUR.length+' 試合が終了。</p><div class="lb">'+
    list.map(function(m,i){var c=COURTS[i];if(!m)return '<div class="mc empty"><div class="mh"><i class="cb" style="--cc:'+CC[c]+'">'+c+'</i>このコートの試合は終了</div></div>';return matchCard(m,{court:true,time:true})}).join('')+'</div></div>'}
 function viewTop(C){
   var h=hero();
   h+=liveBoard(C);
   h+='<div class="champs one">'+champCard(C,'D')+'</div>';
-  h+='<div class="card"><h2>チームで探す</h2><select id="pick" class="sel" aria-label="チームを選ぶ">'+teamOpts()+'</select>'+(pick?teamCard(C,pick):'<p class="note">チームを選ぶと、予選リーグの成績と、そのチームの全試合（コート・時刻・結果）をまとめて表示します。選んだチームは他のページでも光ります。</p>')+'</div>';
+  h+='<div class="card">'+MS(17,'tr')+'<h2>チームで探す</h2><select id="pick" class="sel" aria-label="チームを選ぶ">'+teamOpts()+'</select>'+(pick?teamCard(C,pick):'<p class="note">チームを選ぶと、予選リーグの成績と、そのチームの全試合（コート・時刻・結果）をまとめて表示します。選んだチームは他のページでも光ります。</p>')+'</div>';
   return h;
 }
 function teamCard(C,n){
@@ -180,21 +182,21 @@ function cell(m,nx){
 }
 function viewSched(C){
   var tm=tourMatches(C),all=PM.concat(tm).sort(function(a,b){return a.row-b.row||(a.court<b.court?-1:1)}),nx=nextKeys(all);
-  var h='<div class="vh"><h2>試合進行（2コート）</h2><p class="note">A・Bの2コートで同時に進行します。Aコートは左が本部席側、Bコートは左が出入口側のチームです。数字は試合終了時の内野人数です。当日の進行状況により時刻が変わることがあります。</p>'+
+  var h='<div class="vh">'+MS(3,'tr')+'<h2>試合進行（2コート）</h2><p class="note">A・Bの2コートで同時に進行します。Aコートは左が本部席側、Bコートは左が出入口側のチームです。数字は試合終了時の内野人数です。当日の進行状況により時刻が変わることがあります。</p>'+
    '<select id="pick" class="sel" aria-label="チームを選んで光らせる">'+teamOpts('チームを選んで試合を光らせる')+'</select></div>';
   h+='<div class="sc-grid"><div class="sc-corner">時刻</div>'+COURTS.map(function(c){return '<div class="sc-court" style="--cc:'+CC[c]+'">'+c+'コート</div>'}).join('');
   for(var n=1;n<=NROW;n++){
     var row=all.filter(function(m){return m.row===n});if(!row.length)continue;
-    if(n===1)h+='<div class="sc-sep"><span>9:00〜9:20 開会式</span>予選リーグ</div>';
-    if(n===19)h+='<div class="sc-sep"><span>予選リーグの結果発表</span>昼休憩 → 決勝トーナメント</div>';
-    if(n===23)h+='<div class="sc-sep"><span>14:45〜15:00</span>休憩（15分）</div>';if(n===25)h+='<div class="sc-sep"><span>15:50〜16:05</span>休憩（15分）→ 準決勝</div>';
-    if(n===26)h+='<div class="sc-sep"><span>16:30</span>決勝</div>';
+    if(n===1)h+='<div class="sc-sep ms"><span>9:00〜9:20 開会式</span>予選リーグ'+MS(23,'sep')+'</div>';
+    if(n===19)h+='<div class="sc-sep ms"><span>予選リーグの結果発表</span>昼休憩 → 決勝トーナメント'+MS(22,'sep')+'</div>';
+    if(n===23)h+='<div class="sc-sep ms"><span>14:45〜15:00</span>休憩（15分）'+MS(21,'sep')+'</div>';if(n===25)h+='<div class="sc-sep ms"><span>15:50〜16:05</span>休憩（15分）→ 準決勝'+MS(20,'sep')+'</div>';
+    if(n===26)h+='<div class="sc-sep ms"><span>16:30</span>決勝'+MS(5,'sep')+'</div>';
     var tt=n<=NPRE?Z.SLOTS[n-1][0]:Z.TTIME[n],ball=n<=NPRE?Z.BALL[n-1]:Z.TBALL[n];
     var by={};row.forEach(function(m){by[m.court]=m});
     var show=!pick||row.some(function(m){return m.a===pick||m.b===pick});
     h+='<div class="sc-slot'+(show?'':' far')+'"><div class="sc-no"><b>'+tt+'</b><small>'+(n<=NPRE?'予選'+n:'決勝T')+'</small></div>'+COURTS.map(function(c){return cell(by[c]||null,nx)}).join('')+'</div>';
   }
-  h+='<div class="sc-sep end"><span>16:55</span>閉会式</div></div>';
+  h+='<div class="sc-sep end ms"><span>16:55</span>閉会式'+MS(6,'sep')+'</div></div>';
   return h;
 }
 
@@ -202,10 +204,10 @@ function viewSched(C){
 function adjBtn(code){var a=+state.adj[code]||0;return '<span class="adj"><button type="button" class="mini" data-adj="'+code+'" data-d="0.1">上にする</button>'+(a?'<button type="button" class="mini" data-adj="'+code+'" data-d="0">戻す</button>':'')+'</span>'}
 function viewLeague(C){
   var d='D',nums='①②③④⑤⑥';
-  var h='<div class="vh"><h2>予選リーグ</h2><p class="note">A・B・Cの3リーグ　'+C.played[d]+' / '+C.total[d]+' 試合終了。勝ち2点・引き分け1点・負け0点で計算し、勝点が同じときは内野人数の合計で比べています（速報のための目安です。正式な順位は大会本部の発表をご確認ください）。予選リーグの結果発表のあと、決勝トーナメントの組み合わせが決まります。</p></div><div class="grid2">';
+  var h='<div class="vh">'+MS(18,'tr')+'<h2>予選リーグ</h2><p class="note">A・B・Cの3リーグ　'+C.played[d]+' / '+C.total[d]+' 試合終了。勝ち2点・引き分け1点・負け0点で計算し、勝点が同じときは内野人数の合計で比べています（速報のための目安です。正式な順位は大会本部の発表をご確認ください）。予選リーグの結果発表のあと、決勝トーナメントの組み合わせが決まります。</p></div><div class="grid2">';
   LK[d].forEach(function(k){
     var arr=C.lg[k],ts=L[k].t,dn=C.ldone[k];
-    h+='<div class="card lgc '+d+'"><h3><span class="lgk">'+k+'</span>リーグ'+(dn?'<span class="fix">確定</span>':'')+'</h3><div class="tbl-wrap"><table class="st"><colgroup><col style="width:30px"><col><col style="width:24px"><col style="width:24px"><col style="width:24px"><col style="width:34px"><col style="width:32px"><col style="width:34px"></colgroup><thead><tr><th>順位</th><th class="name">チーム</th><th>勝</th><th>分</th><th>負</th><th>勝点</th><th>内野</th><th>相手<br>内野</th></tr></thead><tbody>'+
+    h+='<div class="card lgc '+d+'">'+MS({A:13,B:14,C:7}[k],'tr')+'<h3><span class="lgk">'+k+'</span>リーグ'+(dn?'<span class="fix">確定</span>':'')+'</h3><div class="tbl-wrap"><table class="st"><colgroup><col style="width:30px"><col><col style="width:24px"><col style="width:24px"><col style="width:24px"><col style="width:34px"><col style="width:32px"><col style="width:34px"></colgroup><thead><tr><th>順位</th><th class="name">チーム</th><th>勝</th><th>分</th><th>負</th><th>勝点</th><th>内野</th><th>相手<br>内野</th></tr></thead><tbody>'+
      arr.map(function(r){var on=r.p>0;return '<tr class="'+(dn&&r.rank<=0?'adv':'')+(dn&&r.wc?' wcr':'')+(pick===r.n?' hl':'')+'"><td class="rk'+(on&&r.rank===1?' rk1':'')+'">'+(on?r.rank:'–')+'</td><td class="name"><div class="n2">'+pfc(r.n)+(r.wc?'<span class="tag">WC</span>':'')+(r.tied?'<span class="tie">同点・本部判断</span>':'')+(isAdmin()&&r.tied?adjBtn(r.code):'')+'</div><div class="n1"><span class="lnm'+nmCls(r.n)+'">'+esc(r.n)+'</span></div></td><td>'+r.w+'</td><td>'+r.d+'</td><td>'+r.l+'</td><td><b>'+r.pts+'</b></td><td>'+r.inn+'</td><td>'+r.opp+'</td></tr>'}).join('')+'</tbody></table></div>';
     h+='<div class="tbl-wrap"><table class="mxt n'+ts.length+'"><colgroup><col>'+ts.map(function(){return '<col style="width:'+(ts.length>5?11:13)+'%">'}).join('')+'</colgroup><thead><tr><th class="name">対戦</th>'+ts.map(function(_,i){return '<th>'+nums[i]+'</th>'}).join('')+'</tr></thead><tbody>'+
      ts.map(function(a,i){var ca=k+(i+1);return '<tr><td class="name"><span class="no">'+nums[i]+'</span><span class="lnm'+nmCls(a)+'">'+esc(a)+'</span></td>'+ts.map(function(_,j){var cb=k+(j+1);if(i===j)return '<td class="diag"></td>';var v=C.h2h[ca+'|'+cb];
@@ -262,7 +264,7 @@ function bracket(C,d){
 }
 function viewTour(C){
   var d='D',F=C.FIN[d];
-  var h='<div class="vh"><h2>決勝トーナメント</h2><p class="note">16チームによるトーナメント。組み合わせ（枠1〜16）は予選リーグの結果発表のあとに決まります。Aブロック（A1〜A7）とBブロック（B1〜B7）の勝者が決勝（A8）で対戦します。準決勝で負けた2チームが銅賞です。表の数字は内野人数。</p>'+
+  var h='<div class="vh">'+MS(16,'tr')+'<h2>決勝トーナメント</h2><p class="note">16チームによるトーナメント。組み合わせ（枠1〜16）は予選リーグの結果発表のあとに決まります。Aブロック（A1〜A7）とBブロック（B1〜B7）の勝者が決勝（A8）で対戦します。準決勝で負けた2チームが銅賞です。表の数字は内野人数。</p>'+
    '<div class="legend"><span><i style="background:var(--path-win)"></i>勝ち上がり</span><span><span class="vp">V</span> Vポイントで決着</span></div></div>';
   h+=champCard(C,d);
   h+='<div class="card"><h3>トーナメント表</h3>'+bracket(C,d)+'</div>';
@@ -275,8 +277,8 @@ function viewTour(C){
 /* ---------- 要項 ---------- */
 function viewInfo(){
   function ul(a){return '<ul class="rules">'+a.map(function(t){return '<li>'+t+'</li>'}).join('')+'</ul>'}
-  return '<div class="card"><h2>大会概要</h2><dl class="info"><dt>大会名</dt><dd>第十八回 避球祭り！やれんのかぁ</dd><dt>日時</dt><dd>2026年（令和8年）12月20日（日）<br><span class="note">午前8:00 受付開始</span></dd><dt>会場</dt><dd>藤井寺市立市民総合体育館<br><span class="note">大阪府藤井寺市大井1丁目2番20号</span><br><a href="https://www.google.com/maps/search/?api=1&query=%E8%97%A4%E4%BA%95%E5%AF%BA%E5%B8%82%E7%AB%8B%E5%B8%82%E6%B0%91%E7%B7%8F%E5%90%88%E4%BD%93%E8%82%B2%E9%A4%A8" target="_blank" rel="noopener">Googleマップで開く ↗</a></dd><dt>主催</dt><dd>第十八回 避球祭り！やれんのかぁ実行委員</dd><dt>後援</dt><dd>藤井寺市・藤井寺市教育委員会</dd><dt>出場</dt><dd>16チーム（Aリーグ6・Bリーグ5・Cリーグ5）</dd></dl></div>'+
-  '<div class="card"><h2>当日の流れ</h2><ol class="flow">'+[['8:00','受付','〜8:30'],['8:30','監督・キャプテン会議／審判会議','会議のあとアリーナで記念撮影'],['9:00','開会式','第1試合のチームのみフロアーへ'],['9:30','予選リーグ開始','A・Bの2コート'],['12:20','予選リーグ最終試合','予選リーグの結果発表'],['13:05','決勝トーナメント開始',''],['16:05','準決勝',''],['16:30','決勝',''],['16:55','閉会式','']].map(function(r){return '<li><b>'+r[0]+'</b><span>'+r[1]+(r[2]?'<small>'+r[2]+'</small>':'')+'</span></li>'}).join('')+'</ol></div>'+
+  return '<div class="card">'+MS(1,'tr')+'<h2>大会概要</h2><dl class="info"><dt>大会名</dt><dd>第十八回 避球祭り！やれんのかぁ</dd><dt>日時</dt><dd>2026年（令和8年）12月20日（日）<br><span class="note">午前8:00 受付開始</span></dd><dt>会場</dt><dd>藤井寺市立市民総合体育館<br><span class="note">大阪府藤井寺市大井1丁目2番20号</span><br><a href="https://www.google.com/maps/search/?api=1&query=%E8%97%A4%E4%BA%95%E5%AF%BA%E5%B8%82%E7%AB%8B%E5%B8%82%E6%B0%91%E7%B7%8F%E5%90%88%E4%BD%93%E8%82%B2%E9%A4%A8" target="_blank" rel="noopener">Googleマップで開く ↗</a></dd><dt>主催</dt><dd>第十八回 避球祭り！やれんのかぁ実行委員</dd><dt>後援</dt><dd>藤井寺市・藤井寺市教育委員会</dd><dt>出場</dt><dd>16チーム（Aリーグ6・Bリーグ5・Cリーグ5）</dd></dl></div>'+
+  '<div class="card">'+MS(19,'tr')+'<h2>当日の流れ</h2><ol class="flow">'+[['8:00','受付','〜8:30'],['8:30','監督・キャプテン会議／審判会議','会議のあとアリーナで記念撮影'],['9:00','開会式','第1試合のチームのみフロアーへ'],['9:30','予選リーグ開始','A・Bの2コート'],['12:20','予選リーグ最終試合','予選リーグの結果発表'],['13:05','決勝トーナメント開始',''],['16:05','準決勝',''],['16:30','決勝',''],['16:55','閉会式','']].map(function(r){return '<li><b>'+r[0]+'</b><span>'+r[1]+(r[2]?'<small>'+r[2]+'</small>':'')+'</span></li>'}).join('')+'</ol></div>'+
   '<div class="card"><h2>確認事項（抜粋）</h2>'+ul(['体育館は土足厳禁です。体育館入り口で体育館シューズに履き替えてください。','試合中は大会で用意したプラカードを掲示してください。大会試合球はモルテン・ミカサを使用します。','試合中のフラッシュを使用した撮影は禁止です。ビデオ撮影は2階を開放しています（子どもの立ち入りは禁止）。','ゴミは各自で持ち帰ってください。','体育館に空調設備がなく、例年とても冷え込みます。各自で対策をお願いします。','Instagram「@yamatama_mama」で全試合のインスタライブを行います（録画はなく生中継のみ）。'])+'</div>'+
   '<div class="card"><h2>出場チーム</h2><div class="teams">'+LK.D.map(function(k){return '<div class="tl"><span class="lgk">'+k+'</span>'+L[k].t.map(function(n,i){return '<span class="tm"><small>'+(i+1)+'</small>'+pfc(n)+'<span class="nm">'+esc(n)+'</span></span>'}).join('')+'</div>'}).join('')+'</div></div>';
 }
@@ -337,7 +339,7 @@ var MI={
 };
 var MENU=[['info','GUIDE','大会概要','日時・会場・当日の流れ・出場チーム'],['@https://www.instagram.com/yamatama_mama/','LIVE','インスタライブ','@yamatama_mama で全試合を生中継']];
 function viewMenu(){
-  return '<div class="mhead2"><span>MENU</span></div><nav class="mb">'+MENU.map(function(m,i){var ext=m[0].charAt(0)==='@',tg=ext?'a':'button',at=ext?'href="'+m[0].slice(1)+'" target="_blank" rel="noopener"':'type="button" data-tab="'+m[0]+'"';
+  return '<div class="mhead2"><span>MENU</span>'+MS(8,'mh')+'</div><nav class="mb">'+MENU.map(function(m,i){var ext=m[0].charAt(0)==='@',tg=ext?'a':'button',at=ext?'href="'+m[0].slice(1)+'" target="_blank" rel="noopener"':'type="button" data-tab="'+m[0]+'"';
     return '<'+tg+' '+at+' class="mbi '+(i%2?'b':'o')+'" style="--d:'+(i*70)+'ms"><span class="mb-en" aria-hidden="true">'+m[1]+'</span><span class="mb-ic">'+(ext?MI.teams:MI[m[0]])+'</span><span class="mb-t"><b>'+m[2]+'</b><small>'+m[3]+'</small></span><span class="mb-go" aria-hidden="true">'+(ext?'↗':'▶')+'</span></'+tg+'>'}).join('')+'</nav>';
 }
 
@@ -347,7 +349,7 @@ function allMatches(C){var out=PM.slice();tourMatches(C).forEach(function(m){if(
   var s1=sc(m.key+'s1'),s2=sc(m.key+'s2'),need3=!!(s1&&s2&&winA(s1)!==null&&winA(s2)!==null&&winA(s1)!==winA(s2));
   [1,2,3].forEach(function(i){var x={};for(var q in m)x[q]=m[q];x.key=m.key+'s'+i;x.set=i;x.rr=m.r+' 第'+i+'セット';x.off=i===3&&!need3&&!sc(x.key);out.push(x)})});
   return out.sort(function(a,b){return a.row-b.row||(a.court<b.court?-1:1)||((a.set||0)-(b.set||0))})}
-function viewLogin(){return '<div class="card"><h2>管理者ログイン</h2><p class="note">本部で結果を入力する方だけが使います。</p><form id="login" class="lform"><div class="field"><label for="lid">ID</label><input id="lid" type="text" autocomplete="username" required></div><div class="field"><label for="lpw">パスワード</label><input id="lpw" type="password" autocomplete="current-password" required></div><button class="btn primary" type="submit">ログイン</button></form></div>'}
+function viewLogin(){return '<div class="card">'+MS(9,'tr')+'<h2>管理者ログイン</h2><p class="note">本部で結果を入力する方だけが使います。</p><form id="login" class="lform"><div class="field"><label for="lid">ID</label><input id="lid" type="text" autocomplete="username" required></div><div class="field"><label for="lpw">パスワード</label><input id="lpw" type="password" autocomplete="current-password" required></div><button class="btn primary" type="submit">ログイン</button></form></div>'}
 var MOBILE=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches),drafts={};
 var MAXN=19;
 function cellVal(m,s){var d=drafts[m.key];if(d&&d[s]!==undefined)return d[s];var v=sc(m.key);return v&&v[s]!=null?String(v[s]):''}
@@ -371,7 +373,7 @@ function entryLine(m){var ok=!!(m.a&&m.b)&&!m.off,st=rowState(m),k=m.key,tie=m.k
    '<span class="n">'+(ok?esc(m.b):'<em>'+esc(m.off?'':(m.pb||'未確定'))+'</em>')+'</span>'+
    (m.kind==='tour'?'<span class="vin e5v'+(tie?' on':'')+'">'+numIn(m,k,'fa',tie,'Vポイント後の左',' vnum')+numIn(m,k,'fb',tie,'Vポイント後の右',' vnum')+'<i class="vl" hidden></i></span>':'<span class="na">引分可</span>')+
    '<span class="op"><button type="button" class="sv" data-save="'+k+'" tabindex="-1"'+(ok?'':' disabled')+'>'+(st==='saved'?'済':'保存')+'</button>'+(sc(k)?'<button type="button" class="del" data-del="'+k+'" tabindex="-1">消</button>':'')+'</span></div>'}
-function viewHidden(){return hero()+'<div class="card hidden-c"><div class="hc-ic">⏳</div><h2>ただいま結果を集計しております</h2><p>正確な結果をお届けするため、試合結果の表示を一時的に止めています。<br>まもなく再開しますので、しばらくお待ちください。</p><p class="note">大会概要は、下の「MENU」からご覧いただけます。</p></div>'}
+function viewHidden(){return hero()+'<div class="card hidden-c"><div class="hc-ic">'+MS(2,'hc')+'</div><h2>ただいま結果を集計しております</h2><p>正確な結果をお届けするため、試合結果の表示を一時的に止めています。<br>まもなく再開しますので、しばらくお待ちください。</p><p class="note">大会概要は、下の「MENU」からご覧いただけます。</p></div>'}
 function hideCard(){return '<div class="card hidecard'+(state.hide?' on':'')+'"><div class="hd-row"><div><h2>一般の方への結果表示</h2><p class="note">'+(state.hide?'<b>現在：止めています。</b>一般の方には「ただいま結果を集計しております」の画面が出ています。管理者には今までどおりすべて表示されます。':'<b>現在：表示中。</b>結果に間違いがあったときなどは「表示を止める」を押すと、一般の方には「集計しております」の画面だけが出ます。')+'</p></div><button type="button" class="btn '+(state.hide?'primary':'')+'" data-hide="'+(state.hide?'0':'1')+'">'+(state.hide?'表示を再開する':'表示を止める')+'</button></div></div>'}
 function viewEntry(C){
   var ms=allMatches(C),need=ms.filter(function(m){return !m.off}),n=need.filter(function(m){return sc(m.key)}).length;
@@ -454,7 +456,7 @@ function render(){
    '<div class="themesw" role="group" aria-label="表示モード"><button type="button" data-th="light" aria-label="ライトモード" aria-pressed="'+(th!=='dark')+'">'+ICON.sun+'</button><button type="button" data-th="dark" aria-label="ダークモード" aria-pressed="'+(th==='dark')+'">'+ICON.moon+'</button></div></div></header>'+
    (isAdmin()?'<div class="adminbar"><div class="wrap"><span>管理者としてログイン中'+(state.hide?'（一般の方への結果表示：停止中）':'')+'</span><button type="button" id="logout">ログアウト</button></div></div>':'')+
    '<main><div class="wrap">'+(SUBT.indexOf(tab)>=0?'<button type="button" class="back" data-tab="menu">‹ MENUへ戻る</button>':'')+(loadError?'<div class="alert">'+esc(loadError)+'</div>':'')+body+'</div></main>'+
-   '<footer><div class="wrap"><span class="credit">主催：第十八回 避球祭り！やれんのかぁ実行委員</span>'+(isAdmin()?'':'<button type="button" class="linkbtn" data-tab="login">管理者ログイン</button>')+'</div></footer>'+
+   '<footer><div class="wrap">'+MS(12,'ft')+'<span class="credit">主催：第十八回 避球祭り！やれんのかぁ実行委員</span>'+(isAdmin()?'':'<button type="button" class="linkbtn" data-tab="login">管理者ログイン</button>')+'</div></footer>'+
    '<nav class="bottomnav" aria-label="メニュー"><div class="in">'+tabs.map(function(t){return '<button type="button" data-tab="'+t[0]+'"'+(tab===t[0]||(t[0]==='menu'&&SUBT.indexOf(tab)>=0)?' aria-current="page"':'')+'>'+t[2]+'<span>'+t[1]+'</span></button>'}).join('')+'</div></nav>';
   fitNames();igProcess();
   window.scrollTo(0,y);
