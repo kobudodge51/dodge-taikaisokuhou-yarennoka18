@@ -807,3 +807,28 @@ button.hlg:active{transform:scale(.94)}
 #intro .i-txt span{display:grid;place-items:center;width:min(56vw,240px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#EFE3E3 65%,#CDB9BA);border:6px solid #1A0A0C;box-shadow:0 0 0 6px #E5202E,0 18px 40px rgba(0,0,0,.55);font-family:"Dela Gothic One",var(--head);font-size:min(34vw,150px);line-height:1;color:#1A0A0C}
 #intro .i-ttl b{font-family:"Dela Gothic One",var(--head)!important;font-weight:400!important;font-size:clamp(34px,11vw,60px)!important;color:#fff;text-shadow:3px 3px 0 #E5202E!important}
 .mxt.n6 td,.mxt.n6 th{font-size:11px}
+/* ヒーロー：ポスター風（赤×白の大胆な斜めライン＋白い円＋黒の極太文字） */
+.hero.yr{background:#E3121F!important;border:3px solid #fff!important;padding:20px 12px 18px!important}
+.hero.yr::before{inset:0;animation:none;background:
+  linear-gradient(115deg,transparent 0 14%,#fff 14% 24%,transparent 24% 52%,#fff 52% 60%,transparent 60% 80%,#fff 80% 86%,transparent 86%),
+  linear-gradient(25deg,transparent 0 38%,rgba(255,255,255,.95) 38% 46%,transparent 46%);opacity:.9}
+.hero.yr::after{content:"";position:absolute;left:50%;top:50%;width:min(118%,640px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:clamp(14px,4vw,22px) solid #fff;box-shadow:inset 0 0 0 clamp(10px,3vw,16px) #E3121F,inset 0 0 0 clamp(14px,4vw,22px) #fff;height:auto;background:none;opacity:.95;pointer-events:none;animation:yrspin 60s linear infinite}
+.hero.yr .spark{display:none}
+.hero.yr .hero-in{z-index:1}
+.hero.yr .ed{display:none}
+.hero.yr .yr-sub{font-family:"Dela Gothic One",var(--head);font-size:clamp(24px,7.4vw,40px);color:#111!important;letter-spacing:.06em;text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff,0 3px 0 #fff!important}
+.hero.yr .yr-sub::before{content:"第十八回";margin-right:.1em}
+.hero.yr h1.yr-t{color:#111!important;font-size:clamp(54px,17vw,104px)!important;transform:none;letter-spacing:-.01em;
+  text-shadow:4px 4px 0 #fff,-4px -4px 0 #fff,4px -4px 0 #fff,-4px 4px 0 #fff,0 5px 0 #fff,5px 0 0 #fff,0 10px 22px rgba(0,0,0,.35)!important}
+.hero.yr h1.yr-t span{display:inline-block;font-size:.7em;transform:translate(.04em,.32em)}
+.hero.yr .kod{display:none}
+.hero.yr .when{font-family:"Dela Gothic One",var(--head);font-size:clamp(15px,4.6vw,22px);color:#111!important;text-shadow:2px 2px 0 #fff,-2px -2px 0 #fff,2px -2px 0 #fff,-2px 2px 0 #fff!important;margin-top:4px}
+.hero.yr .when b{color:#111!important}
+.hero.yr .when span{opacity:.6}
+.hero.yr .when i{display:block;font-family:var(--font);font-style:normal;font-weight:800;font-size:12px;text-shadow:none;color:#fff;background:#111;border-radius:999px;padding:2px 10px;margin:5px auto 0;width:max-content;max-width:100%}
+.hero.yr .count{background:#111!important}
+.hero.yr .btn.share{border:2px solid #111!important}
+.hero.yr::after{inset:auto!important;left:50%!important;top:50%!important;height:auto!important}
+.hero.yr .yr-sub{font-size:clamp(20px,6.4vw,36px)!important}
+.hero.yr h1.yr-t{font-size:clamp(44px,14.5vw,96px)!important}
+.hero.yr h1.yr-t span{font-size:.66em}
